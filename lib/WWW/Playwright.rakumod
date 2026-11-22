@@ -20,13 +20,13 @@ method ping(--> Str) {
   $.sidecar.call('ping').result;
 }
 
-method launch(Bool :$headless = True --> WWW::Playwright::Browser) {
-  my $handle = self!launch-handle(:$headless);
+method launch(Bool :$headless = True, :@args --> WWW::Playwright::Browser) {
+  my $handle = self!launch-handle(:$headless, :@args);
 
   WWW::Playwright::Browser.new(:sidecar($.sidecar), :$handle);
 }
 
-method !launch-handle(Bool :$headless) {
+method !launch-handle(Bool :$headless, :@args) {
   CATCH {
     when X::WWW::Playwright {
       die X::WWW::Playwright::BrowserNotInstalled.new(detail => .error-message)
@@ -36,7 +36,7 @@ method !launch-handle(Bool :$headless) {
     }
   }
 
-  return $.sidecar.call('launch', %(:$headless)).result;
+  return $.sidecar.call('launch', %(:$headless, args => @args.Array)).result;
 }
 
 method stop(--> Nil) {

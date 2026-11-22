@@ -1,0 +1,24 @@
+use v6.d;
+use lib 'specs/lib';
+use Test;
+use PlaywrightSupport;
+use WWW::Playwright;
+
+plan 1;
+
+my $net-log-dir = $*TMPDIR.add("www-playwright-net-log-{$*PID}-{now.Rat.nude.join}");
+$net-log-dir.mkdir;
+
+LEAVE rm-rf($net-log-dir);
+
+my $net-log = $net-log-dir.add('net.json');
+
+with-playwright(-> $playwright {
+  my $browser = $playwright.launch(args => ["--log-net-log=$net-log"]);
+
+  with-page($browser, -> $page { $page.title });
+
+  $browser.close;
+});
+
+ok $net-log.e && $net-log.s > 0, 'the net log switch makes Chromium write a non-empty net log';

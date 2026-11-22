@@ -42,8 +42,8 @@ const methods = {
     return params;
   },
 
-  async launch({ headless = true } = {}) {
-    const browser = await chromium.launch({ headless });
+  async launch({ headless = true, args = [] } = {}) {
+    const browser = await chromium.launch({ headless, args });
 
     browsers.add(browser);
 
