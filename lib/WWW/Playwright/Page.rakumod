@@ -32,6 +32,14 @@ method accept-dialogs(--> Nil) {
   Nil;
 }
 
+method click-for-popup(WWW::Playwright::Locator $locator --> WWW::Playwright::Page) {
+  my $handle = $.sidecar.call('click-for-popup', %(
+    handle => $.handle, locator => $locator.handle,
+  )).result;
+
+  WWW::Playwright::Page.new(:$.sidecar, :$handle);
+}
+
 method screenshot(Str :$path --> Buf) {
   my %params = handle => $.handle;
   %params<path> = $path if $path.defined;

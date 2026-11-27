@@ -4,6 +4,7 @@
 
 ### Added
 
+- `Page.click-for-popup($locator)` clicks the locator and returns the page the click opens, such as the target of a `target="_blank"` link.
 - `WWW::Playwright.launch(args => [...])` passes command-line switches to Chromium, such as `--log-net-log=<path>`.
 - `Locator.set-input-files(*@paths)` chooses files for a file input. Relative paths resolve against the current directory.
 - `Page.accept-dialogs` accepts every `alert`, `confirm`, and `prompt` dialog the page opens from then on. Without it, Playwright dismisses them, so a `confirm` returns false.

@@ -1,0 +1,21 @@
+use v6.d;
+use lib 'specs/lib';
+use Test;
+use PlaywrightSupport;
+
+plan 4;
+
+with-playwright(-> $playwright {
+  my $browser = $playwright.launch;
+
+  with-page($browser, :fixture<popup.html>, -> $page {
+    my $popup = $page.click-for-popup($page.locator('#open'));
+
+    ok $popup.url.ends-with('hello.html'), 'answers the page the link opens';
+    is $popup.title, 'Hello', 'answers a popup page that has loaded its title';
+    ok $page.url.ends-with('popup.html'), 'leaves the original page on the link page';
+    is $popup.locator('#greeting').text-content, 'Hello, world', 'finds elements of the opened page through a popup locator';
+  });
+
+  $browser.close;
+});

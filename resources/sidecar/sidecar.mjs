@@ -195,6 +195,19 @@ const methods = {
     return null;
   },
 
+  async 'click-for-popup'({ handle, locator } = {}) {
+    const page = resolve(handle);
+
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      resolve(locator).click(),
+    ]);
+
+    await popup.waitForLoadState();
+
+    return mint('page', popup);
+  },
+
   async screenshot({ handle, path } = {}) {
     const page = resolve(handle);
 
